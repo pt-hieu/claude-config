@@ -1,0 +1,131 @@
+{
+  "syncClaudeAiSkills": false,
+  "env": {
+    "EDITOR": "nvim",
+    "CLAUDE_CODE_NO_FLICKER": "1",
+    "CLAUDE_CODE_AUTO_MODE_MODEL": "claude-sonnet-5-5",
+    "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1",
+    "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1"
+  },
+  "includeGitInstructions": false,
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "NotebookEdit",
+      "PushNotification",
+      "RemoteTrigger",
+      "ReportFindings",
+      "AskUserQuestion",
+      "CronCreate",
+      "CronDelete",
+      "CronList",
+      "EnterPlanMode",
+      "ExitPlanMode",
+      "DesignSync",
+      "SendFeedback",
+      "Read(~/projects/**/.env)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)"
+    ],
+    "ask": [],
+    "defaultMode": "auto"
+  },
+  "model": "opus",
+  "disableClaudeAiConnectors": true,
+  "disableBundledSkills": true,
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/rex-on-windows && echo 'Brian is talking to you from the Rex app on his Windows PC, connected remotely to this Mac.' || true",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "worktree": {
+    "baseRef": "fresh"
+  },
+  "disableRemoteControl": false,
+  "disableArtifact": true,
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline.sh"
+  },
+  "enabledPlugins": {
+    "brian@brian-skills": true,
+    "frontend-design@claude-plugins-official": true,
+    "design@brian-skills": true,
+    "agents-md@builtin": false,
+    "cowork-plugin-management@synced": false,
+    "cc-plugin-you-should-know@builtin": false,
+    "cc-plugin-diff@builtin": false,
+    "review-changes@review-changes": true,
+    "defer-tools@defer-tools": true,
+    "cc-plugin-easel@builtin": false,
+    "cc-plugin-telemetry@builtin": true,
+    "cc-plugin-privacy@builtin": true,
+    "cc-plugin-plugin-authoring@builtin": true
+  },
+  "extraKnownMarketplaces": {
+    "brian-skills": {
+      "source": {
+        "source": "github",
+        "repo": "pt-hieu/skills"
+      },
+      "autoUpdate": true
+    },
+    "mattpocock": {
+      "source": {
+        "source": "github",
+        "repo": "mattpocock/skills"
+      }
+    },
+    "review-changes": {
+      "source": {
+        "source": "github",
+        "repo": "pt-hieu/review-changes"
+      }
+    },
+    "defer-tools": {
+      "source": {
+        "source": "github",
+        "repo": "pt-hieu/defer-tools"
+      }
+    }
+  },
+  "outputStyle": "Brian",
+  "feedbackDrafts": "off",
+  "spinnerTipsEnabled": false,
+  "alwaysThinkingEnabled": true,
+  "effortLevel": "high",
+  "autoCompactWindow": 320000,
+  "promptSuggestionEnabled": false,
+  "awaySummaryEnabled": false,
+  "showClearContextOnPlanAccept": true,
+  "askUserQuestionTimeout": "never",
+  "timeFormat": "auto",
+  "autoMemoryEnabled": false,
+  "showThinkingSummaries": true,
+  "skipDangerousModePermissionPrompt": true,
+  "skipWorkflowUsageWarning": true,
+  "theme": "dark",
+  "editorMode": "vim",
+  "verbose": false,
+  "preferredNotifChannel": "ghostty",
+  "autoCompactEnabled": true,
+  "switchModelsOnFlag": false,
+  "remoteControlAtStartup": false,
+  "inputNeededNotifEnabled": true,
+  "agentPushNotifEnabled": false,
+  "skipAutoPermissionPrompt": true,
+  "voiceEnabled": false
+}

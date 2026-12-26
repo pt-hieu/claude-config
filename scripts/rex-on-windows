@@ -1,0 +1,10 @@
+#!/bin/sh
+# Exits 0 when the Rex client that owns this pane runs on Windows, 1 otherwise.
+# The owner is the client that currently holds the claim on the block, so this
+# reflects the app Brian is driving the pane from, not every app attached.
+[ -n "$REX_SESSION" ] && [ -n "$REX_BLOCK" ] || exit 1
+
+rex session inspect "$REX_SESSION" --json 2>/dev/null | jq -e --arg block "$REX_BLOCK" '
+  ([.. | objects | select(.block_id? == $block) | .owner? // empty] | first) as $owner
+  | any(.clients[]?; .client_id == $owner and .info.platform == "windows")
+' >/dev/null 2>&1

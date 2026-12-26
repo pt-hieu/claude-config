@@ -1,0 +1,60 @@
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Temporary/Cache Directories
+/backups/
+/cache/
+/debug/
+/file-history/
+/paste-cache/
+/plans/
+/plugins/
+/projects/
+/session-env/
+/shell-snapshots/
+/statsig/
+/tasks/
+/telemetry/
+/todos/
+/usage-data/
+
+# Large Data
+chroma_db/
+/image-cache/
+/sessions/
+
+# IDE-specific
+ide/
+
+# Credentials
+.credentials.json
+
+# Non-config files
+history.jsonl
+stats-cache.json
+mcp-needs-auth-cache.json
+gh-pr-status-cache.json
+settings.local.json
+extract_user_messages.py
+
+# Daemon/runtime state
+/daemon/
+/jobs/
+daemon.lock
+daemon.status.json
+daemon-auth-status.json
+daemon-auth-cooldown
+.last-cleanup
+.last-update-result.json
+policy-limits.json
+remote-settings.json
+/state/
+/skills/synced/
+/skills/terminal-browser
+/skills/.trash/
+/cc-plugin-buddy/
+/rm-guard/
+/chrome/
