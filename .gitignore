@@ -19,6 +19,7 @@
 /tasks/
 /telemetry/
 /todos/
+/uploads/
 /usage-data/
 
 # Large Data
@@ -50,6 +51,7 @@ daemon-auth-cooldown
 .last-cleanup
 .last-update-result.json
 policy-limits.json
+policy-limits.json.*.json
 remote-settings.json
 /state/
 /skills/synced/
