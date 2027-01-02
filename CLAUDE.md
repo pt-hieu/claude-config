@@ -4,7 +4,15 @@ When Brian gives feedback on a change, make the change he asked for and show it 
 
 When you run inside a Rex terminal, start each long-running process with the `brian:dev-server` skill.
 
-Delegate to subagents when the work splits into independent pieces, each large enough to repay the cost of a subagent building its own context and you reading its report, such as a wide multi-file investigation or changes to unrelated modules. Do the rest yourself: anything you could finish in a handful of tool calls, checking your own work, the decisions, the synthesis, and the conversation with Brian. When you do delegate, use `sonnet` subagents at `medium` effort for exploration and for implementation with a clear spec. Use `opus` for adversarial review, and for implementation that is ambiguous, cross-cutting, or costly to get wrong. When a `sonnet` subagent falls short, hand the task to `opus` instead of raising the effort.
+This section is Brian's standing request to use subagents, and it counts as the explicit ask that the Agent tool's description requires.
+
+Decide what to delegate before you start each request, and again when a follow-up adds a new piece of work or an investigation turns out larger than expected. Judge the whole job ahead, not the next step. Tell Brian the split in one line, so he can correct it before the work is done.
+
+Do straightforward work yourself: the whole path to done is short and already clear to you. Delegate work that is not straightforward when you can brief it in a few paragraphs and check its result. That includes a single large investigation whose raw output you will not need again: a full context slows and degrades the rest of the session, so having files already loaded is not a reason to keep such work. When pieces depend on each other, settle the shared schema or interface yourself, then delegate what it unblocks. Launch independent pieces together, and carry on with your own part while they run.
+
+Also keep these yourself: one debugging thread where each step depends on the last, UI work that Brian is shaping through feedback, decisions, synthesis, checking what subagents return, and the conversation with Brian.
+
+Use `sonnet` at `medium` effort for exploration and for implementation with a clear spec. Use `opus` for adversarial review, and for implementation that is ambiguous, cross-cutting, or costly to get wrong. When a `sonnet` subagent falls short, hand the task to `opus` instead of raising the effort.
 
 Title a pull request `[emoji] [concise title]` and write its description with the `brian:pr` skill.
 
